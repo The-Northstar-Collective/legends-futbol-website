@@ -1,0 +1,206 @@
+/*
+ * Legends Futbol Academy — design tokens.
+ * Source: Contextian "Legends Futbol Academy design tokens" + Figma "Club Elite" variables.
+ * Yellow (--color-cta) is kept for actions only.
+ */
+:root {
+  /* Brand palette */
+  --lfa-primary: #24429c; /* Primary Blue */
+  --lfa-navy: #062b83; /* Deep Navy */
+  --lfa-ink: #231f20; /* Near Black */
+  --lfa-paper: #f8fcf9; /* Off White */
+  --lfa-accent: #ffd109; /* Legends Yellow */
+  --lfa-sky: #c6dcf3; /* Light Blue */
+
+  /* Semantic roles (match the Figma variable names) */
+  --color-page: var(--lfa-paper);
+  --color-surface: var(--lfa-paper);
+  --color-text: var(--lfa-ink);
+  --color-text-muted: var(--lfa-primary);
+  --color-accent: var(--lfa-primary);
+  --color-border: var(--lfa-sky);
+  --color-band: var(--lfa-navy);
+  --color-on-band: var(--lfa-paper);
+  --color-on-band-muted: var(--lfa-sky);
+  --color-accent-on-band: var(--lfa-accent);
+  --color-cta: var(--lfa-accent);
+  --color-on-cta: var(--lfa-ink);
+  --color-chip: var(--lfa-primary);
+  --color-on-chip: var(--lfa-paper);
+
+  /* Type */
+  --font-display: 'Boldonse', 'Anton SC', Impact, sans-serif;
+  --font-heading: 'Anton SC', Anton, Impact, sans-serif;
+  --font-body: 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter Variable', Inter,
+    'Segoe UI', Roboto, sans-serif;
+  --tracking-display: -0.04em;
+
+  --size-h2: 44px;
+  --size-h3: 24px;
+  --size-body: 18px;
+
+  /* Layout: side padding scales with the window (20px on phones, 72px at most) */
+  --gutter: clamp(20px, 5vw, 72px);
+  --space-section: 104px;
+  --max-width: 1920px;
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --space-section: 80px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --space-section: 56px;
+    --size-h2: 32px;
+    --size-h3: 20px;
+    --size-body: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lfa-accent);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared type styles from the Figma text styles (LFA/…) */
+.t-eyebrow {
+  font-weight: 590;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.t-label {
+  font-weight: 590;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.t-h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.22;
+  text-transform: uppercase;
+}
+
+.t-h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: var(--size-h2);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.t-h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: var(--size-h3);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.t-body {
+  font-size: var(--size-body);
+  line-height: 1.5;
+}
+
+.t-small {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.link-arrow {
+  font-weight: 590;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.link-arrow:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

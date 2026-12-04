@@ -1,0 +1,25 @@
+---
+/**
+ * The Legends crest, exported from the Figma "Brand / Crest" component in the
+ * colourways the brand guidelines allow: white on blue (dark backgrounds) and
+ * blue on light (light backgrounds). Never recolour or stretch it.
+ */
+interface Props {
+  tone: 'on-dark' | 'on-light';
+  size: number;
+  class?: string;
+  decorative?: boolean;
+}
+
+const { tone, size, class: className, decorative = true } = Astro.props;
+const src = tone === 'on-dark' ? '/images/crest-header.svg' : '/images/crest-blue.svg';
+---
+
+<img
+  src={src}
+  width={size}
+  height={size}
+  alt={decorative ? '' : 'Legends Futbol Academy crest'}
+  class={className}
+  style={`width:${size}px;height:${size}px`}
+/>

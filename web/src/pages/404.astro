@@ -1,0 +1,13 @@
+---
+import Button from '../components/Button.astro';
+import PageIntro from '../components/tryouts/PageIntro.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found">
+  <PageIntro breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Not found' }]} heading="Off the pitch" intro="We couldn’t find that page. It may be coming soon." />
+  <div class="container" style="padding-block: 56px var(--space-section); display: flex; gap: 16px; flex-wrap: wrap;">
+    <Button href="/">Back to home</Button>
+    <Button href="/tryouts" variant="secondary">Tryouts &amp; registration</Button>
+  </div>
+</BaseLayout>

@@ -1,0 +1,161 @@
+---
+import { fixtureLabel } from '../../lib/format';
+import type { Fixture } from '../../lib/types';
+import Img from '../Img.astro';
+
+interface Props {
+  fixtures: Fixture[];
+}
+const { fixtures } = Astro.props;
+---
+
+{
+  fixtures.length > 0 && (
+    <section class="scores" aria-labelledby="scores-heading">
+      <div class="scores__inner container">
+        <div class="scores__heading">
+          <h2 class="scores__title" id="scores-heading">
+            Scores &amp; fixtures
+          </h2>
+          <a href="/calendar" class="scores__link">
+            Full schedule →
+          </a>
+        </div>
+        <ul class="scores__cards">
+          {fixtures.map((f) => (
+            <li class="match">
+              <p class="match__meta">{fixtureLabel(f.kickoff, f.status, f.competition)}</p>
+              <div class="match__team">
+                <img src="/images/crest-small.svg" width="16" height="16" alt="" />
+                <span class="match__name">{f.team}</span>
+                {f.status === 'final' && <span class="match__score">{f.teamScore}</span>}
+              </div>
+              <div class="match__team">
+                {f.opponentBadge ? (
+                  <Img image={{ ...f.opponentBadge, alt: '' }} width={16} height={16} fit="max" />
+                ) : (
+                  <img src="/images/opponent-badge.svg" width="16" height="16" alt="" />
+                )}
+                <span class="match__name">{f.opponent}</span>
+                {f.status === 'final' && <span class="match__score">{f.opponentScore}</span>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .scores {
+    background: var(--lfa-paper);
+    border-bottom: 1px solid var(--lfa-sky);
+  }
+  .scores__inner {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    padding-block: 12px;
+  }
+  .scores__heading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 150px;
+    flex-shrink: 0;
+  }
+  .scores__title {
+    font-weight: 590;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .scores__link {
+    color: var(--lfa-primary);
+    font-size: 12px;
+    line-height: 1.45;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .scores__cards {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .match {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 200px;
+    min-height: 100px;
+    flex-shrink: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--lfa-sky);
+    background: var(--lfa-paper);
+  }
+  .match__meta {
+    color: var(--lfa-primary);
+    font-weight: 590;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    line-height: 14px;
+    text-transform: uppercase;
+  }
+  .match__team {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 18px;
+  }
+  .match__team :global(img) {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  .match__name {
+    flex: 1;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .match__score {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    line-height: 18px;
+  }
+
+  @media (max-width: 720px) {
+    .scores__inner {
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 0 20px;
+    }
+    .scores__heading {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: baseline;
+      width: auto;
+      padding-inline: var(--gutter);
+    }
+    /* Swipe through the cards on phones */
+    .scores__cards {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .match {
+      scroll-snap-align: start;
+    }
+  }
+  @media (max-width: 720px) {
+    .scores__inner.container {
+      padding-inline: 0;
+    }
+  }
+</style>

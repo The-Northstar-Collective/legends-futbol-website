@@ -1,0 +1,134 @@
+---
+import type { Product, SectionHeading } from '../../lib/types';
+import Img from '../Img.astro';
+import SectionHead from '../SectionHead.astro';
+
+interface Props {
+  heading: SectionHeading;
+  products: Product[];
+  shopUrl?: string;
+}
+const { heading, products, shopUrl } = Astro.props;
+---
+
+{
+  products.length > 0 && (
+    <section class="shop" aria-labelledby="shop-heading">
+      <div class="shop__inner container">
+        <SectionHead {...heading} id="shop-heading" />
+        <ul class="shop__products">
+          {products.map((p) => {
+            const href = p.url ?? shopUrl;
+            const body = (
+              <>
+                <div class="product__photo">
+                  <Img image={p.image} width={296} height={360} sizes="(max-width: 720px) 200px, 296px" />
+                </div>
+                <span class="product__name">{p.name}</span>
+                {p.note && <span class="product__note">{p.note}</span>}
+              </>
+            );
+            return (
+              <li class="product">
+                {href ? (
+                  <a href={href} target="_blank" rel="noopener" class="product__link">
+                    {body}
+                    <span class="visually-hidden"> (opens the shop in a new tab)</span>
+                  </a>
+                ) : (
+                  <div class="product__link">{body}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .shop {
+    background: var(--lfa-paper);
+  }
+  .shop__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-block: var(--space-section);
+  }
+  .shop__products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .product__link {
+    /* Contains the visually-hidden "opens in a new tab" text so it can't escape the carousel */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .product__photo {
+    aspect-ratio: 296 / 360;
+    overflow: hidden;
+    background: var(--lfa-sky);
+  }
+  .product__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  a.product__link:hover .product__photo :global(img) {
+    transform: scale(1.03);
+  }
+  .product__name {
+    font-weight: 590;
+    font-size: 16px;
+  }
+  .product__note {
+    color: var(--lfa-primary);
+    font-size: 14px;
+  }
+
+  @media (max-width: 1100px) {
+    .shop__products {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  /* Phones: swipeable carousel that runs off the right edge */
+  @media (max-width: 720px) {
+    .shop__inner {
+      gap: 24px;
+      padding-right: 0;
+    }
+    .shop__products {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-right: var(--gutter);
+    }
+    .product {
+      flex: 0 0 200px;
+      scroll-snap-align: start;
+    }
+    .product__link {
+      gap: 8px;
+    }
+    .product__photo {
+      aspect-ratio: 200 / 240;
+    }
+    .product__name {
+      font-size: 15px;
+    }
+    .product__note {
+      font-size: 13px;
+    }
+  }
+</style>

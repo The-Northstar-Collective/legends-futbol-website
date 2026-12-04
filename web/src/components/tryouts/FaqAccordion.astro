@@ -1,0 +1,136 @@
+---
+import type { Faq, TryoutsPage } from '../../lib/types';
+
+interface Props {
+  section: TryoutsPage['faqSection'];
+  faqs: Faq[];
+  email?: string;
+}
+const { section, faqs, email } = Astro.props;
+---
+
+{
+  faqs.length > 0 && (
+    <section class="faq" aria-labelledby="faq-heading">
+      <div class="faq__inner container">
+        <div class="faq__heading">
+          <p class="t-label faq__eyebrow">FAQ</p>
+          <h2 class="t-h2" id="faq-heading">
+            {section.heading}
+          </h2>
+          {section.body && (
+            <p class="t-body faq__body">
+              {email ? <a href={`mailto:${email}`}>{section.body}</a> : section.body}
+            </p>
+          )}
+        </div>
+        <div class="faq__list">
+          {faqs.map((item, i) => (
+            <details class="faq__item" open={i === 0}>
+              <summary class="faq__question">
+                <span class="t-h3">{item.question}</span>
+                <span class="faq__icon" aria-hidden="true" />
+              </summary>
+              <p class="t-body faq__answer">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .faq {
+    background: var(--lfa-paper);
+  }
+  .faq__inner {
+    display: flex;
+    gap: 80px;
+    padding-block: var(--space-section);
+  }
+  .faq__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 400px;
+    flex-shrink: 0;
+  }
+  .faq__eyebrow,
+  .faq__body,
+  .faq__answer {
+    color: var(--lfa-primary);
+  }
+  .faq__body a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .faq__list {
+    flex: 1;
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--lfa-sky);
+  }
+  .faq__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 24px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .faq__question::-webkit-details-marker {
+    display: none;
+  }
+  .faq__question:hover .t-h3 {
+    color: var(--lfa-primary);
+  }
+  /* Plus that turns into a minus when open */
+  .faq__icon {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  .faq__icon::before,
+  .faq__icon::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 4px;
+    margin-top: -2px;
+    background: var(--lfa-primary);
+    transition: transform 0.2s ease;
+  }
+  .faq__icon::after {
+    transform: rotate(90deg);
+  }
+  .faq__item[open] .faq__icon::after {
+    transform: rotate(0deg);
+  }
+  .faq__item[open] .faq__question {
+    border-bottom: 1px solid var(--lfa-sky);
+  }
+  .faq__answer {
+    max-width: 760px;
+    padding-block: 24px;
+  }
+  @media (max-width: 1024px) {
+    .faq__inner {
+      flex-direction: column;
+      gap: 24px;
+    }
+    .faq__heading {
+      width: auto;
+    }
+  }
+  @media (max-width: 720px) {
+    .faq__question {
+      padding-block: 18px;
+    }
+    .faq__answer {
+      padding-block: 16px;
+    }
+  }
+</style>

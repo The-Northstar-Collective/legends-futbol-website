@@ -1,0 +1,106 @@
+---
+import type { Honour } from '../../lib/types';
+import Crest from '../Crest.astro';
+
+interface Props {
+  honours: Honour[];
+  note?: string;
+}
+const { honours, note } = Astro.props;
+---
+
+{
+  honours.length > 0 && (
+    <section class="honours" aria-label="Club honours">
+      <div class="honours__inner container">
+        <Crest tone="on-light" size={112} class="honours__crest" />
+        <ul class="honours__stats">
+          {honours.map((h) => (
+            <li class="stat">
+              <span class="stat__value">{h.value}</span>
+              <span class="stat__label">{h.label}</span>
+            </li>
+          ))}
+        </ul>
+        {note && <p class="honours__note">{note}</p>}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .honours {
+    background: var(--lfa-paper);
+  }
+  .honours__inner {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    padding-block: 48px;
+  }
+  .honours__stats {
+    display: flex;
+    gap: 64px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .stat__value {
+    color: var(--lfa-primary);
+    font-family: var(--font-display);
+    font-size: 64px;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.22;
+  }
+  .stat__label {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .honours__note {
+    max-width: 220px;
+    color: var(--lfa-primary);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 900px) {
+    .honours__inner {
+      flex-direction: column;
+      gap: 24px;
+      padding-block: 40px;
+      text-align: center;
+    }
+    .honours :global(.honours__crest) {
+      width: 72px !important;
+      height: 72px !important;
+    }
+    .honours__stats {
+      width: 100%;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .stat {
+      align-items: center;
+      flex: 1;
+      gap: 4px;
+    }
+    .stat__value {
+      font-size: 40px;
+    }
+    .stat__label {
+      font-size: 15px;
+      white-space: normal;
+      line-height: 1.15;
+    }
+    .honours__note {
+      max-width: none;
+    }
+  }
+</style>

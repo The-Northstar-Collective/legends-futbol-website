@@ -1,0 +1,247 @@
+---
+import { calendarDay } from '../../lib/format';
+import type { TryoutSession, TryoutsPage } from '../../lib/types';
+import Button from '../Button.astro';
+
+interface Props {
+  section: TryoutsPage['datesSection'];
+  sessions: TryoutSession[];
+  registrationUrl: string;
+  email?: string;
+}
+const { section, sessions, registrationUrl, email } = Astro.props;
+
+// Birth-year filter chips (values match the "Birth-year filters" options in Sanity).
+const FILTERS = [
+  { value: 'all', label: 'All' },
+  { value: '2008-2011', label: '2008–2011' },
+  { value: '2012-2013', label: '2012–2013' },
+  { value: '2014-2016', label: '2014–2016' },
+  { value: '2017-plus', label: '2017+' },
+].filter((f) => f.value === 'all' || sessions.some((s) => s.filterGroups.includes(f.value)));
+---
+
+<section class="dates container" id="dates" aria-labelledby="dates-heading">
+  <div class="dates__heading">
+    {section.eyebrow && <p class="t-label dates__eyebrow">{section.eyebrow}</p>}
+    <h2 class="t-h2" id="dates-heading">{section.heading}</h2>
+    {section.body && <p class="t-body dates__body">{section.body}</p>}
+  </div>
+
+  {
+    sessions.length === 0 ? (
+      <p class="t-body dates__empty">
+        New tryout dates are coming soon.
+        {email && (
+          <>
+            {' '}
+            Email <a href={`mailto:${email}`}>{email}</a> and we’ll let you know when they’re set.
+          </>
+        )}
+      </p>
+    ) : (
+      <>
+        {FILTERS.length > 2 && (
+          <div class="dates__filter" role="group" aria-label="Filter by birth year" data-filter>
+            <span class="t-small dates__filter-label" aria-hidden="true">
+              Filter by birth year:
+            </span>
+            {FILTERS.map((f, i) => (
+              <button class="chip chip--toggle" type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-filter-value={f.value}>
+                {f.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <ul class="dates__list" aria-live="polite">
+          {sessions.map((s) => {
+            const { day, month } = calendarDay(s.date);
+            return (
+              <li class="session" data-groups={s.filterGroups.join(' ')}>
+                <div class="session__date" aria-hidden="true">
+                  <span class="session__day">{day}</span>
+                  <span class="t-label session__month">{month}</span>
+                </div>
+                <div class="session__text">
+                  <h3 class="t-h3">
+                    <span class="visually-hidden">
+                      {month} {day}:{' '}
+                    </span>
+                    {s.title}
+                  </h3>
+                  <p class="t-small session__meta">{[s.time, s.location].filter(Boolean).join(' · ')}</p>
+                </div>
+                <ul class="session__ages" aria-label="Birth years">
+                  {s.birthYears.map((y) => (
+                    <li class="chip chip--filled">{y}</li>
+                  ))}
+                </ul>
+                <Button href={s.registerUrl ?? registrationUrl} variant="secondary" class="session__register">
+                  Register
+                </Button>
+              </li>
+            );
+          })}
+        </ul>
+        <p class="t-body dates__none" hidden data-filter-empty>
+          No sessions for that birth year yet. Try another filter or check back soon.
+        </p>
+      </>
+    )
+  }
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach((group) => {
+    const section = group.closest('section')!;
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>('[data-filter-value]')];
+    const rows = [...section.querySelectorAll<HTMLElement>('[data-groups]')];
+    const empty = section.querySelector<HTMLElement>('[data-filter-empty]');
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        const value = button.dataset.filterValue!;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        let shown = 0;
+        rows.forEach((row) => {
+          const match = value === 'all' || row.dataset.groups!.split(' ').includes(value);
+          row.hidden = !match;
+          if (match) shown++;
+        });
+        if (empty) empty.hidden = shown > 0;
+      }),
+    );
+  });
+</script>
+
+<style>
+  .dates {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-block: var(--space-section);
+    scroll-margin-top: 16px;
+  }
+  .dates__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dates__eyebrow,
+  .dates__body,
+  .dates__filter-label,
+  .session__meta,
+  .dates__empty,
+  .dates__none {
+    color: var(--lfa-primary);
+  }
+  .dates__empty a {
+    text-decoration: underline;
+  }
+  .dates__filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .chip {
+    display: inline-flex;
+    padding: 6px 12px;
+    border-radius: 2px;
+    font-weight: 590;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .chip--filled,
+  .chip--toggle[aria-pressed='true'] {
+    background: var(--lfa-primary);
+    color: var(--lfa-paper);
+    border: 1px solid var(--lfa-primary);
+  }
+  .chip--toggle {
+    background: transparent;
+    border: 1px solid var(--lfa-sky);
+    color: var(--lfa-ink);
+    cursor: pointer;
+  }
+  .chip--toggle[aria-pressed='false']:hover {
+    border-color: var(--lfa-primary);
+  }
+  .dates__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .session {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 20px 24px;
+    border: 1px solid var(--lfa-sky);
+    background: var(--lfa-paper);
+  }
+  .session[hidden] {
+    display: none;
+  }
+  .session__date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    background: var(--lfa-navy);
+    color: var(--lfa-paper);
+  }
+  .session__day {
+    font-family: var(--font-heading);
+    font-size: 44px;
+    line-height: 1.1;
+  }
+  .session__month {
+    color: var(--lfa-sky);
+  }
+  .session__text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .session__ages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 900px) {
+    .session {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 16px 20px;
+      padding: 16px;
+    }
+    .session__date {
+      width: 72px;
+      height: 72px;
+    }
+    .session__day {
+      font-size: 34px;
+    }
+    .session__ages {
+      grid-column: 1 / -1;
+    }
+    .session :global(.session__register) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

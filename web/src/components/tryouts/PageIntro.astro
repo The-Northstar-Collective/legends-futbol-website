@@ -1,0 +1,64 @@
+---
+interface Props {
+  breadcrumb: { label: string; href?: string }[];
+  heading: string;
+  intro?: string;
+}
+const { breadcrumb, heading, intro } = Astro.props;
+---
+
+<section class="intro">
+  <div class="intro__inner container">
+    <nav aria-label="Breadcrumb">
+      <ol class="intro__crumbs t-label">
+        {breadcrumb.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+      </ol>
+    </nav>
+    <h1 class="t-h1 intro__heading">{heading}</h1>
+    {intro && <p class="t-body intro__text">{intro}</p>}
+  </div>
+</section>
+
+<style>
+  .intro {
+    background: var(--lfa-navy);
+    color: var(--lfa-paper);
+  }
+  .intro__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 88px;
+    padding-bottom: 76px;
+  }
+  .intro__crumbs {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .intro__crumbs li + li::before {
+    content: '/';
+    margin-inline: 4px;
+  }
+  .intro__crumbs a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .intro__heading {
+    max-width: 900px;
+    font-size: 64px;
+  }
+  .intro__text {
+    max-width: 640px;
+  }
+  @media (max-width: 720px) {
+    .intro__inner {
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+    .intro__heading {
+      font-size: 36px;
+    }
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+import type { SiteSettings } from '../../lib/types';
+import SmartLink from '../SmartLink.astro';
+
+interface Props {
+  notice: NonNullable<SiteSettings['noticeBar']>;
+}
+const { notice } = Astro.props;
+---
+
+<div class="notice">
+  <p class="notice__message">{notice.message}</p>
+  {notice.link && <SmartLink href={notice.link.href} class="notice__link">{notice.link.label}</SmartLink>}
+</div>
+
+<style>
+  .notice {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 16px;
+    padding: 12px var(--gutter);
+    background: var(--lfa-navy);
+    color: var(--lfa-paper);
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: center;
+  }
+  .notice__link {
+    font-weight: 590;
+    white-space: nowrap;
+  }
+  .notice__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 720px) {
+    .notice {
+      font-size: 13px;
+      padding-block: 10px;
+      gap: 2px 8px;
+    }
+  }
+</style>

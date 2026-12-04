@@ -1,0 +1,11 @@
+---
+/** An <a> that opens other sites in a new tab and says so to screen readers. */
+import type { HTMLAttributes } from 'astro/types';
+import { isExternal } from '../lib/format';
+
+type Props = HTMLAttributes<'a'> & { href: string };
+const { href, ...rest } = Astro.props;
+const external = isExternal(href);
+---
+
+<a href={href} {...external ? { target: '_blank', rel: 'noopener' } : {}} {...rest}><slot />{external && <span class="visually-hidden"> (opens in a new tab)</span>}</a>

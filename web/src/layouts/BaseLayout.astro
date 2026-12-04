@@ -1,0 +1,65 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/anton-sc';
+import '@fontsource/boldonse';
+import '../styles/global.css';
+import NoticeBar from '../components/site/NoticeBar.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import Sponsors from '../components/site/Sponsors.astro';
+import { getSettings } from '../lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** The notice bar points to tryout dates, so the tryouts page hides it. */
+  showNotice?: boolean;
+}
+
+const settings = await getSettings();
+const { title, description = settings.description, showNotice = true } = Astro.props;
+const fullTitle = title ? `${title} | ${settings.siteName}` : settings.siteName;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#062b83" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {showNotice && settings.noticeBar?.message && <NoticeBar notice={settings.noticeBar} />}
+    <SiteHeader settings={settings} />
+    <main id="main">
+      <slot />
+    </main>
+    {settings.sponsors.length > 0 && <Sponsors sponsors={settings.sponsors} />}
+    <SiteFooter settings={settings} />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 100;
+    padding: 12px 16px;
+    background: var(--lfa-accent);
+    color: var(--lfa-ink);
+    font-weight: 590;
+  }
+  .skip-link:focus {
+    top: 16px;
+  }
+</style>

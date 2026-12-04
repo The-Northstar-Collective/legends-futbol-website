@@ -1,0 +1,175 @@
+---
+import { CATEGORY_LABELS, shortDate } from '../../lib/format';
+import type { ArticleSummary, SectionHeading } from '../../lib/types';
+import Img from '../Img.astro';
+import SectionHead from '../SectionHead.astro';
+
+interface Props {
+  heading: SectionHeading;
+  articles: ArticleSummary[];
+}
+const { heading, articles } = Astro.props;
+const [lead, ...rest] = articles;
+const others = rest.slice(0, 4);
+const meta = (a: ArticleSummary) => `${shortDate(a.publishedAt)} · ${a.readMinutes} min read`;
+---
+
+{
+  lead && (
+    <section class="news container" aria-labelledby="news-heading">
+      <SectionHead {...heading} id="news-heading" />
+      <div class="news__grid">
+        <article class="story story--lead">
+          <a href={`/news/${lead.slug}`} class="story__link">
+            <div class="story__photo">
+              <Img image={lead.mainImage} width={640} height={420} sizes="(max-width: 720px) 100vw, 640px" />
+            </div>
+            <p class="story__category">{CATEGORY_LABELS[lead.category]}</p>
+            <h3 class="story__title">{lead.title}</h3>
+            <p class="story__meta">{meta(lead)}</p>
+          </a>
+        </article>
+        <div class="news__others">
+          {others.map((a) => (
+            <article class="story">
+              <a href={`/news/${a.slug}`} class="story__link">
+                <div class="story__photo">
+                  <Img image={a.mainImage} width={288} height={180} sizes="(max-width: 720px) 104px, 288px" />
+                </div>
+                <div class="story__text">
+                  <p class="story__category">{CATEGORY_LABELS[a.category]}</p>
+                  <h3 class="story__title">{a.title}</h3>
+                  <p class="story__meta">{meta(a)}</p>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .news {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 57px;
+    padding-bottom: var(--space-section);
+  }
+  .news__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .news__others {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .story__link {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .story__text {
+    display: contents;
+  }
+  .story__photo {
+    aspect-ratio: 288 / 180;
+    overflow: hidden;
+    background: var(--lfa-sky);
+  }
+  .story--lead .story__photo {
+    aspect-ratio: 640 / 420;
+  }
+  .story__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .story__link:hover .story__photo :global(img) {
+    transform: scale(1.03);
+  }
+  .story__link:hover .story__title {
+    color: var(--lfa-primary);
+  }
+  .story__category {
+    color: var(--lfa-primary);
+    font-weight: 590;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .story__title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.12;
+    text-transform: uppercase;
+    transition: color 0.15s ease;
+  }
+  .story--lead .story__title {
+    font-size: 36px;
+  }
+  .story__meta {
+    color: var(--lfa-primary);
+    font-size: 13px;
+  }
+
+  @media (max-width: 1100px) {
+    .news__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Phones: lead story, then compact rows with a thumbnail */
+  @media (max-width: 720px) {
+    .news {
+      gap: 24px;
+    }
+    .news__grid {
+      gap: 24px;
+    }
+    .news__others {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .story--lead .story__link {
+      gap: 10px;
+    }
+    .story--lead .story__title {
+      font-size: 24px;
+    }
+    .news__others .story__link {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 14px;
+      padding-block: 15px;
+      border-top: 1px solid var(--lfa-sky);
+    }
+    .news__others .story__photo {
+      width: 104px;
+      height: 78px;
+      aspect-ratio: auto;
+      flex-shrink: 0;
+    }
+    .news__others .story__text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .news__others .story__category {
+      font-size: 10px;
+    }
+    .news__others .story__title {
+      font-size: 17px;
+    }
+    .news__others .story__meta {
+      display: none;
+    }
+  }
+</style>

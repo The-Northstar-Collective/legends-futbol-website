@@ -1,0 +1,23 @@
+---
+import Hero from '../components/home/Hero.astro';
+import Honours from '../components/home/Honours.astro';
+import JoinBand from '../components/home/JoinBand.astro';
+import NewsGrid from '../components/home/NewsGrid.astro';
+import Pathway from '../components/home/Pathway.astro';
+import ScoreRow from '../components/home/ScoreRow.astro';
+import Shop from '../components/home/Shop.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getHome, getSettings } from '../lib/content';
+
+const [{ page, articles, programs, fixtures, products }, settings] = await Promise.all([getHome(), getSettings()]);
+---
+
+<BaseLayout title={page.seo?.title} description={page.seo?.description}>
+  <Hero hero={page.hero} />
+  <ScoreRow fixtures={fixtures} />
+  <NewsGrid heading={page.newsSection} articles={articles} />
+  <Pathway section={page.pathwaySection} programs={programs} />
+  <Honours honours={settings.honours} note={settings.honoursNote} />
+  <Shop heading={page.shopSection} products={products} shopUrl={settings.shopUrl} />
+  <JoinBand newsletter={settings.newsletter} />
+</BaseLayout>

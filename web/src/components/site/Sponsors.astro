@@ -1,0 +1,105 @@
+---
+import type { Partner } from '../../lib/types';
+import Img from '../Img.astro';
+
+interface Props {
+  sponsors: Partner[];
+}
+const { sponsors } = Astro.props;
+// The strip scrolls as a slow marquee (per the Figma component notes), so the
+// logos are rendered twice and the second copy is hidden from assistive tech.
+---
+
+<section class="sponsors" aria-labelledby="sponsors-heading">
+  <p class="t-eyebrow sponsors__label" id="sponsors-heading">Proudly sponsored by</p>
+  <div class="sponsors__viewport">
+    <ul class="sponsors__track">
+      {
+        [0, 1].map((copy) =>
+          sponsors.map((s) => (
+            <li class="sponsors__logo" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {s.url ? (
+                <a href={s.url} target="_blank" rel="noopener" tabindex={copy === 1 ? -1 : undefined}>
+                  <Img image={copy === 1 ? { ...s.logo, alt: '' } : s.logo} width={140} height={64} fit="max" />
+                </a>
+              ) : (
+                <Img image={copy === 1 ? { ...s.logo, alt: '' } : s.logo} width={140} height={64} fit="max" />
+              )}
+            </li>
+          )),
+        )
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sponsors {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 56px 0;
+    background: var(--lfa-paper);
+  }
+  .sponsors__label {
+    color: var(--lfa-primary);
+  }
+  .sponsors__viewport {
+    width: 100%;
+    max-width: var(--max-width);
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .sponsors__track {
+    display: flex;
+    gap: 64px;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: marquee 40s linear infinite;
+  }
+  .sponsors__viewport:hover .sponsors__track {
+    animation-play-state: paused;
+  }
+  .sponsors__logo :global(img) {
+    width: 140px;
+    height: 64px;
+    object-fit: contain;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-50% - 32px));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sponsors__track {
+      animation: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: auto;
+    }
+    .sponsors__logo[aria-hidden='true'] {
+      display: none;
+    }
+  }
+  @media (max-width: 720px) {
+    .sponsors {
+      padding: 40px 0;
+      gap: 20px;
+    }
+    .sponsors__track {
+      gap: 40px;
+    }
+    .sponsors__logo :global(img) {
+      width: 110px;
+      height: 52px;
+    }
+    @keyframes marquee {
+      to {
+        transform: translateX(calc(-50% - 20px));
+      }
+    }
+  }
+</style>

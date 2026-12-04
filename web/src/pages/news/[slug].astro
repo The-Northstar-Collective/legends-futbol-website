@@ -1,0 +1,50 @@
+---
+import Img from '../../components/Img.astro';
+import Prose from '../../components/Prose.astro';
+import PageIntro from '../../components/tryouts/PageIntro.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getArticle, getArticleSlugs } from '../../lib/content';
+import { CATEGORY_LABELS, longDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const slugs = await getArticleSlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const article = await getArticle(Astro.params.slug!);
+if (!article) return Astro.redirect('/404');
+---
+
+<BaseLayout title={article.title} description={article.excerpt}>
+  <PageIntro
+    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'News', href: '/news' }, { label: CATEGORY_LABELS[article.category] }]}
+    heading={article.title}
+    intro={`${longDate(article.publishedAt)} · ${article.readMinutes} min read`}
+  />
+  <article class="article container">
+    {article.mainImage.src && <Img image={article.mainImage} width={1280} height={720} sizes="100vw" loading="eager" class="article__photo" />}
+    {article.excerpt && <p class="article__excerpt">{article.excerpt}</p>}
+    {article.body && <Prose value={article.body} />}
+  </article>
+</BaseLayout>
+
+<style>
+  .article {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-block: 56px var(--space-section);
+  }
+  .article :global(.article__photo) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .article__excerpt {
+    max-width: 720px;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--lfa-primary);
+  }
+</style>

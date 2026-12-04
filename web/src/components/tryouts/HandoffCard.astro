@@ -1,0 +1,82 @@
+---
+import type { TryoutsPage } from '../../lib/types';
+import Button from '../Button.astro';
+import Crest from '../Crest.astro';
+
+interface Props {
+  handoff: TryoutsPage['handoff'];
+  registrationUrl: string;
+}
+const { handoff, registrationUrl } = Astro.props;
+---
+
+<section class="handoff container" aria-labelledby="handoff-heading">
+  <div class="handoff__card">
+    <Crest tone="on-light" size={120} class="handoff__crest" />
+    <div class="handoff__text">
+      <p class="t-label handoff__eyebrow">Registration</p>
+      <h2 class="t-h2" id="handoff-heading">{handoff.heading}</h2>
+      {handoff.body && <p class="t-body handoff__body">{handoff.body}</p>}
+    </div>
+    <div class="handoff__actions">
+      <Button href={registrationUrl}>{handoff.buttonLabel}</Button>
+      <p class="t-small handoff__hint" aria-hidden="true">Opens in a new tab</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .handoff {
+    padding-block: var(--space-section);
+  }
+  .handoff__card {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    padding: 48px 56px;
+    border: 2px solid var(--lfa-sky);
+    background: var(--lfa-paper);
+  }
+  .handoff__text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 640px;
+  }
+  .handoff__eyebrow,
+  .handoff__body,
+  .handoff__hint {
+    color: var(--lfa-primary);
+  }
+  .handoff__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+  }
+  @media (max-width: 1024px) {
+    .handoff__card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 32px 24px;
+    }
+    .handoff__card :global(.handoff__crest) {
+      width: 80px !important;
+      height: 80px !important;
+    }
+    .handoff__actions {
+      margin-left: 0;
+      align-items: flex-start;
+      align-self: stretch;
+    }
+  }
+  @media (max-width: 720px) {
+    .handoff__actions {
+      align-items: stretch;
+      text-align: center;
+    }
+  }
+</style>

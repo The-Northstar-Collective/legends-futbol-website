@@ -1,0 +1,44 @@
+---
+/**
+ * Renders an ImageRef. Sanity images get sized, hotspot-aware crops with a 2x srcset;
+ * local seed images are used as they are.
+ */
+import type { ImageRef } from '../lib/types';
+import { urlFor } from '../lib/sanity';
+
+interface Props {
+  image: ImageRef;
+  width: number;
+  height?: number;
+  sizes?: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fit?: 'crop' | 'max';
+}
+
+const { image, width, height, sizes, class: className, loading = 'lazy', fit = 'crop' } = Astro.props;
+
+let src = image.src;
+let srcset: string | undefined;
+if (image.asset) {
+  const build = (scale: number) => {
+    let b = urlFor(image.asset!).width(Math.round(width * scale)).auto('format').fit(fit);
+    if (height) b = b.height(Math.round(height * scale));
+    return b.url();
+  };
+  src = build(1);
+  srcset = `${build(1)} 1x, ${build(2)} 2x`;
+}
+---
+
+<img
+  src={src}
+  srcset={srcset}
+  sizes={sizes}
+  alt={image.alt}
+  width={width}
+  height={height}
+  loading={loading}
+  decoding="async"
+  class={className}
+/>

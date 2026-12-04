@@ -1,0 +1,19 @@
+---
+import FaqAccordion from '../components/tryouts/FaqAccordion.astro';
+import HandoffCard from '../components/tryouts/HandoffCard.astro';
+import PageIntro from '../components/tryouts/PageIntro.astro';
+import SignupSteps from '../components/tryouts/SignupSteps.astro';
+import TryoutDates from '../components/tryouts/TryoutDates.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSettings, getTryouts } from '../lib/content';
+
+const [{ page, sessions }, settings] = await Promise.all([getTryouts(), getSettings()]);
+---
+
+<BaseLayout title={page.seo?.title ?? 'Tryouts & registration'} description={page.seo?.description ?? page.intro} showNotice={false}>
+  <PageIntro breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Tryouts' }]} heading={page.heading} intro={page.intro} />
+  <TryoutDates section={page.datesSection} sessions={sessions} registrationUrl={settings.registrationUrl} email={settings.email} />
+  <SignupSteps steps={page.steps} />
+  <HandoffCard handoff={page.handoff} registrationUrl={settings.registrationUrl} />
+  <FaqAccordion section={page.faqSection} faqs={page.faqs} email={settings.email} />
+</BaseLayout>

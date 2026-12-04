@@ -1,0 +1,258 @@
+---
+import { footerColumns, legalNav } from '../../lib/navigation';
+import type { SiteSettings } from '../../lib/types';
+import Crest from '../Crest.astro';
+import Img from '../Img.astro';
+
+interface Props {
+  settings: SiteSettings;
+}
+const { settings } = Astro.props;
+const year = new Date().getFullYear();
+const mapsHref = settings.address
+  ? `https://maps.google.com/?q=${encodeURIComponent(settings.address.replace(/\n/g, ' '))}`
+  : undefined;
+const columns = footerColumns.map((col) => ({
+  ...col,
+  items: col.items
+    .map((item) => (item.href === '#donate' ? { ...item, href: settings.donateUrl ?? '' } : item))
+    .filter((item) => item.href),
+}));
+---
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Crest tone="on-dark" size={72} decorative={false} />
+        {settings.tagline && <p class="t-small">{settings.tagline}</p>}
+        <address class="footer__contact t-small">
+          {
+            settings.address && (
+              <a href={mapsHref} target="_blank" rel="noopener">
+                {settings.address.split('\n').map((line) => (
+                  <span>{line}</span>
+                ))}
+              </a>
+            )
+          }
+          {settings.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}
+        </address>
+        <div class="footer__social">
+          {
+            settings.facebookUrl && (
+              <a href={settings.facebookUrl} target="_blank" rel="noopener" aria-label="Legends on Facebook">
+                <img src="/images/facebook.svg" width="22" height="22" alt="" />
+              </a>
+            )
+          }
+          {
+            settings.instagramUrl && (
+              <a href={settings.instagramUrl} target="_blank" rel="noopener" aria-label="Legends on Instagram">
+                <img src="/images/instagram.svg" width="22" height="22" alt="" />
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <nav class="footer__columns" aria-label="Footer">
+        {
+          columns.map((col) => (
+            <div class="footer__col">
+              <p class="t-label footer__col-label">{col.label}</p>
+              <ul>
+                {col.items.map((item) => (
+                  <li>
+                    <a href={item.href} {...(/^https?:/.test(item.href) ? { target: '_blank', rel: 'noopener' } : {})}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+
+    {
+      settings.leagues.length > 0 && (
+        <div class="footer__leagues">
+          <p class="t-label">We compete in</p>
+          <ul>
+            {settings.leagues.map((league) => (
+              <li>
+                <Img image={league.logo} width={56} height={56} fit="max" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <div class="footer__legal">
+      <div class="footer__legal-left">
+        <p class="t-small">© {year} {settings.siteName}. All rights reserved.</p>
+        <a class="footer__credit" href="https://builtbynorthstarco.com/" target="_blank" rel="noopener">
+          <img src="/images/northstar.svg" width="16" height="16" alt="" />
+          Built by The Northstar Collective
+        </a>
+      </div>
+      <ul class="footer__legal-links t-small">
+        {
+          legalNav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--lfa-navy);
+    color: var(--lfa-sky);
+  }
+  .footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    padding-top: 64px;
+    padding-bottom: 32px;
+  }
+  .footer a:hover {
+    color: var(--lfa-paper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .footer__top {
+    display: flex;
+    gap: 64px;
+  }
+  .footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 260px;
+    flex-shrink: 0;
+  }
+  .footer__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-style: normal;
+  }
+  .footer__contact span {
+    display: block;
+  }
+  .footer__social {
+    display: flex;
+    gap: 16px;
+  }
+  .footer__columns {
+    flex: 1;
+    display: flex;
+    gap: 64px;
+  }
+  .footer__col ul,
+  .footer__leagues ul,
+  .footer__legal-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer__col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .footer__col a {
+    color: var(--lfa-paper);
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+  .footer__leagues {
+    display: inline-flex;
+    align-items: center;
+    gap: 32px;
+    align-self: flex-start;
+    padding: 16px 24px;
+    border-radius: 8px;
+    background: var(--lfa-paper);
+    color: var(--lfa-ink);
+  }
+  .footer__leagues ul {
+    display: flex;
+    gap: 32px;
+  }
+  .footer__leagues :global(img) {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+  .footer__legal {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--lfa-sky);
+  }
+  .footer__legal-left {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer__credit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .footer__legal-links {
+    display: flex;
+  }
+  .footer__legal-links li + li::before {
+    content: '·';
+    margin-inline: 8px;
+  }
+
+  @media (max-width: 1100px) {
+    .footer__top {
+      flex-direction: column;
+      gap: 48px;
+    }
+    .footer__columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px 24px;
+    }
+  }
+  @media (max-width: 720px) {
+    .footer__inner {
+      padding-top: 48px;
+      gap: 40px;
+    }
+    .footer__columns {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .footer__leagues {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      align-self: stretch;
+    }
+    .footer__leagues ul {
+      gap: 20px;
+    }
+    .footer__legal {
+      flex-direction: column;
+    }
+  }
+</style>

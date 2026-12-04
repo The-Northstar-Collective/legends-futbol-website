@@ -1,0 +1,70 @@
+---
+import type { SectionHeading } from '../lib/types';
+import SmartLink from './SmartLink.astro';
+
+interface Props extends SectionHeading {
+  tone?: 'light' | 'dark';
+  id?: string;
+}
+
+const { eyebrow, heading, link, tone = 'light', id } = Astro.props;
+---
+
+<div class:list={['section-head', `section-head--${tone}`]}>
+  <div class="section-head__text">
+    {eyebrow && <p class="t-eyebrow section-head__eyebrow">{eyebrow}</p>}
+    <h2 class="section-head__heading" id={id}>{heading}</h2>
+  </div>
+  {link && <SmartLink href={link.href} class="link-arrow section-head__link">{link.label}</SmartLink>}
+</div>
+
+<style>
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .section-head__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .section-head__eyebrow,
+  .section-head__link {
+    color: var(--color-accent);
+  }
+  .section-head__heading {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+  .section-head--dark .section-head__eyebrow,
+  .section-head--dark .section-head__link {
+    color: var(--color-accent-on-band);
+  }
+  .section-head--dark .section-head__heading {
+    color: var(--color-on-band);
+  }
+
+  @media (max-width: 720px) {
+    .section-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .section-head__heading {
+      font-size: 28px;
+      line-height: 1.15;
+    }
+    .section-head__eyebrow {
+      font-size: 11px;
+    }
+    .section-head__link {
+      font-size: 14px;
+    }
+  }
+</style>
