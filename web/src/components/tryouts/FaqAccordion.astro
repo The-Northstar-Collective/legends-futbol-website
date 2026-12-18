@@ -56,10 +56,12 @@ const { section, faqs, email } = Astro.props;
     width: 400px;
     flex-shrink: 0;
   }
-  .faq__eyebrow,
+  .faq__eyebrow {
+    color: var(--color-accent);
+  }
   .faq__body,
   .faq__answer {
-    color: var(--lfa-primary);
+    color: var(--color-text-muted);
   }
   .faq__body a:hover {
     text-decoration: underline;
@@ -69,7 +71,7 @@ const { section, faqs, email } = Astro.props;
     flex: 1;
   }
   .faq__item {
-    border-bottom: 1px solid var(--lfa-sky);
+    border-bottom: 1px solid var(--color-border);
   }
   .faq__question {
     display: flex;
@@ -110,7 +112,7 @@ const { section, faqs, email } = Astro.props;
     transform: rotate(0deg);
   }
   .faq__item[open] .faq__question {
-    border-bottom: 1px solid var(--lfa-sky);
+    border-bottom: 1px solid var(--color-border);
   }
   .faq__answer {
     max-width: 760px;

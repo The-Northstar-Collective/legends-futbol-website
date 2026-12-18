@@ -1,0 +1,32 @@
+---
+/** The section's "see all" button, full-width under the content on phones only (see SectionHead). */
+import { buttonLabel } from '../lib/format';
+import type { Link } from '../lib/types';
+import Button from './Button.astro';
+
+interface Props {
+  link?: Link;
+  tone?: 'light' | 'dark';
+}
+const { link, tone = 'light' } = Astro.props;
+---
+
+{
+  link && (
+    <Button href={link.href} variant={tone === 'dark' ? 'on-dark' : 'secondary'} class="section-cta">
+      {buttonLabel(link.label)}
+    </Button>
+  )
+}
+
+<style>
+  :global(.btn.section-cta) {
+    display: none;
+  }
+  @media (max-width: 720px) {
+    :global(.btn.section-cta) {
+      display: flex;
+      width: 100%;
+    }
+  }
+</style>

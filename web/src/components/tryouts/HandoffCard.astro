@@ -34,8 +34,8 @@ const { handoff, registrationUrl } = Astro.props;
     align-items: center;
     gap: 48px;
     padding: 48px 56px;
-    border: 2px solid var(--lfa-sky);
-    background: var(--lfa-paper);
+    border: 2px solid var(--color-border);
+    background: var(--color-surface);
   }
   .handoff__text {
     flex: 1;
@@ -44,10 +44,12 @@ const { handoff, registrationUrl } = Astro.props;
     gap: 12px;
     max-width: 640px;
   }
-  .handoff__eyebrow,
+  .handoff__eyebrow {
+    color: var(--color-accent);
+  }
   .handoff__body,
   .handoff__hint {
-    color: var(--lfa-primary);
+    color: var(--color-text-muted);
   }
   .handoff__actions {
     display: flex;

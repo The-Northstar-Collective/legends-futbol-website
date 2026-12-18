@@ -10,7 +10,7 @@ import { getSettings, getTryouts } from '../lib/content';
 const [{ page, sessions }, settings] = await Promise.all([getTryouts(), getSettings()]);
 ---
 
-<BaseLayout title={page.seo?.title ?? 'Tryouts & registration'} description={page.seo?.description ?? page.intro} showNotice={false}>
+<BaseLayout title={page.seo?.title ?? 'Tryouts & registration'} description={page.seo?.description ?? page.intro} showNotice={false} showSponsors={false}>
   <PageIntro breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Tryouts' }]} heading={page.heading} intro={page.intro} />
   <TryoutDates section={page.datesSection} sessions={sessions} registrationUrl={settings.registrationUrl} email={settings.email} />
   <SignupSteps steps={page.steps} />

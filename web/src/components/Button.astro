@@ -1,15 +1,16 @@
 ---
 /**
  * Buttons from the Figma library:
- * primary  — yellow, for the main action (yellow is kept for actions only)
- * secondary — outlined in near black, on light backgrounds
- * on-dark  — outlined in off-white, on navy/blue bands
+ * primary   — yellow, for the main action (yellow is kept for actions only)
+ * dark      — near black, the main action on a yellow surface (hero card)
+ * secondary — outlined in near black, on light and yellow backgrounds
+ * on-dark   — outlined in off-white, on blue and navy bands
  */
 import SmartLink from './SmartLink.astro';
 
 interface Props {
   href: string;
-  variant?: 'primary' | 'secondary' | 'on-dark';
+  variant?: 'primary' | 'dark' | 'secondary' | 'on-dark';
   size?: 'md' | 'sm';
   class?: string;
 }
@@ -49,6 +50,15 @@ const { href, variant = 'primary', size = 'md', class: className } = Astro.props
     background: #ffdc45;
     border-color: #ffdc45;
   }
+  .btn--dark {
+    background: var(--lfa-ink);
+    color: var(--lfa-paper);
+    border-color: var(--lfa-ink);
+  }
+  .btn--dark:hover {
+    background: var(--lfa-navy);
+    border-color: var(--lfa-navy);
+  }
   .btn--secondary {
     border-color: var(--color-text);
     color: var(--color-text);
@@ -63,6 +73,6 @@ const { href, variant = 'primary', size = 'md', class: className } = Astro.props
   }
   .btn--on-dark:hover {
     background: var(--color-on-band);
-    color: var(--color-band);
+    color: var(--lfa-navy);
   }
 </style>

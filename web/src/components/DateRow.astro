@@ -1,0 +1,139 @@
+---
+/**
+ * "Row / Date" from the Figma library: blue date block, title and time, birth-year chips
+ * and an outlined button. Render it inside a <ul>. With `compactOnPhones` (the home page)
+ * phones get just the date and text, and the section shows one button underneath.
+ */
+import { calendarDay } from '../lib/format';
+import type { Link, TryoutSession } from '../lib/types';
+import Button from './Button.astro';
+
+interface Props {
+  session: TryoutSession;
+  action: Link;
+  compactOnPhones?: boolean;
+}
+const { session, action, compactOnPhones = false } = Astro.props;
+const { day, month } = calendarDay(session.date);
+---
+
+<li class:list={['date-row', { 'date-row--compact': compactOnPhones }]} data-groups={session.filterGroups.join(' ')}>
+  <div class="date-row__date" aria-hidden="true">
+    <span class="date-row__day">{day}</span>
+    <span class="t-label date-row__month">{month}</span>
+  </div>
+  <div class="date-row__text">
+    <h3 class="t-h3">
+      <span class="visually-hidden">{month} {day}: </span>
+      {session.title}
+    </h3>
+    <p class="t-small date-row__meta">{[session.time, session.location].filter(Boolean).join(' · ')}</p>
+  </div>
+  {
+    session.birthYears.length > 0 && (
+      <ul class="date-row__ages" aria-label="Birth years">
+        {session.birthYears.map((y) => (
+          <li class="chip">{y}</li>
+        ))}
+      </ul>
+    )
+  }
+  <Button href={action.href} variant="secondary" class="date-row__action">
+    {action.label}
+    <span class="visually-hidden">: {session.title}, {month} {day}</span>
+  </Button>
+</li>
+
+<style>
+  .date-row {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 20px 24px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+  .date-row[hidden] {
+    display: none;
+  }
+  .date-row__date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    background: var(--color-band);
+    color: var(--color-on-band);
+  }
+  .date-row__day {
+    font-family: var(--font-heading);
+    font-size: 44px;
+    line-height: 1.1;
+  }
+  .date-row__month {
+    color: var(--color-on-band-muted);
+  }
+  .date-row__text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .date-row__meta {
+    color: var(--color-text-muted);
+  }
+  .date-row__ages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 900px) {
+    .date-row {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 16px 20px;
+      padding: 16px;
+    }
+    .date-row__date {
+      width: 72px;
+      height: 72px;
+    }
+    .date-row__day {
+      font-size: 34px;
+    }
+    .date-row__ages,
+    .date-row :global(.date-row__action) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .date-row--compact {
+      grid-template-columns: 60px 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+    }
+    .date-row--compact .date-row__date {
+      width: 60px;
+      height: 60px;
+    }
+    .date-row--compact .date-row__day {
+      font-size: 26px;
+    }
+    .date-row--compact .t-h3 {
+      font-size: 18px;
+    }
+    .date-row--compact .date-row__ages,
+    .date-row--compact :global(.date-row__action) {
+      display: none;
+    }
+  }
+</style>

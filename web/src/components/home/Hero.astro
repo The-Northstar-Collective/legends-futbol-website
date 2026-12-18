@@ -1,5 +1,8 @@
 ---
-import { CATEGORY_LABELS } from '../../lib/format';
+/**
+ * Matchday Poster hero: full-width club photo with the yellow headline card over it.
+ * On phones the card sits under the photo and keeps only the main button.
+ */
 import type { HomePage } from '../../lib/types';
 import Button from '../Button.astro';
 import Img from '../Img.astro';
@@ -11,97 +14,68 @@ const { hero } = Astro.props;
 ---
 
 <section class="hero" aria-labelledby="hero-heading">
-  <div class="hero__media">
-    <Img image={hero.image} width={1440} height={720} sizes="100vw" loading="eager" class="hero__photo" />
+  <div class="hero__media photo">
+    <Img image={hero.image} width={1440} height={680} sizes="100vw" loading="eager" />
   </div>
 
-  <div class="hero__panel">
-    {hero.eyebrow && <p class="hero__eyebrow">{hero.eyebrow}</p>}
-    <h1 class="hero__heading t-h1" id="hero-heading">{hero.heading}</h1>
-    {hero.body && <p class="hero__body">{hero.body}</p>}
-    {
-      (hero.primaryCta || hero.secondaryCta) && (
-        <div class="hero__actions">
-          {hero.primaryCta && <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>}
-          {hero.secondaryCta && (
-            <Button href={hero.secondaryCta.href} variant="on-dark">
-              {hero.secondaryCta.label}
-            </Button>
-          )}
-        </div>
-      )
-    }
+  <div class="hero__inner container">
+    <div class="hero__card">
+      {hero.eyebrow && <p class="t-label hero__eyebrow">{hero.eyebrow}</p>}
+      <h1 class="t-h1 hero__heading" id="hero-heading">{hero.heading}</h1>
+      {hero.body && <p class="t-body hero__body">{hero.body}</p>}
+      {
+        (hero.primaryCta || hero.secondaryCta) && (
+          <div class="hero__actions">
+            {hero.primaryCta && (
+              <Button href={hero.primaryCta.href} variant="dark">
+                {hero.primaryCta.label}
+              </Button>
+            )}
+            {hero.secondaryCta && (
+              <Button href={hero.secondaryCta.href} variant="secondary" class="hero__secondary">
+                {hero.secondaryCta.label}
+              </Button>
+            )}
+          </div>
+        )
+      }
+    </div>
   </div>
-
-  {
-    hero.moreStories.length > 0 && (
-      <aside class="hero__rail" aria-labelledby="more-stories-heading">
-        <h2 class="hero__rail-heading" id="more-stories-heading">
-          More from the club
-        </h2>
-        <ul>
-          {hero.moreStories.map((story) => (
-            <li>
-              <a href={`/news/${story.slug}`} class="hero__story">
-                <span class="hero__story-category">{CATEGORY_LABELS[story.category]}</span>
-                <span class="hero__story-title">{story.title}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </aside>
-    )
-  }
 </section>
 
 <style>
   .hero {
     position: relative;
-    height: 720px;
-    max-height: calc(100vh - 140px);
-    min-height: 600px;
-    overflow: hidden;
-    background: var(--lfa-navy);
+    display: flex;
+    align-items: center;
+    min-height: 680px;
+    background: var(--color-band);
   }
-  .hero__media,
-  .hero__media :global(img) {
+  .hero__media {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    opacity: 0.9;
   }
-
-  /* Solid navy story panel: the Club Elite direction rules out gradients over photos */
-  .hero__panel {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: min(736px, 55%);
+  .hero__inner {
+    position: relative;
+    /* The card sits a little above centre, as in the design */
+    padding-block: 48px 128px;
+  }
+  .hero__card {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
-    padding: 48px 56px 48px max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter)));
-    background: var(--lfa-navy);
-    color: var(--lfa-paper);
-  }
-  .hero__eyebrow {
-    color: var(--lfa-accent);
-    font-weight: 590;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    width: min(640px, 100%);
+    padding: 48px;
+    background: var(--color-cta);
+    color: var(--color-on-cta);
   }
   .hero__heading {
-    font-size: 56px;
-    max-width: 600px;
+    font-size: var(--size-display);
   }
   .hero__body {
-    max-width: 560px;
-    color: var(--lfa-sky);
-    font-size: 18px;
-    line-height: 1.5;
+    max-width: 520px;
   }
   .hero__actions {
     display: flex;
@@ -109,119 +83,34 @@ const { hero } = Astro.props;
     gap: 16px;
   }
 
-  .hero__rail {
-    position: absolute;
-    right: max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter)));
-    bottom: 0;
-    width: 400px;
-    padding: 28px 32px;
-    background: var(--lfa-paper);
-  }
-  .hero__rail-heading {
-    margin-bottom: 0;
-    color: var(--lfa-primary);
-    font-weight: 590;
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    line-height: 1.2;
-    padding-bottom: 2px;
-  }
-  .hero__rail ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .hero__story {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding-block: 16px;
-    border-top: 1px solid var(--lfa-sky);
-  }
-  .hero__rail li:first-child .hero__story {
-    margin-top: 12px;
-  }
-  .hero__rail li:last-child .hero__story {
-    padding-bottom: 0;
-  }
-  .hero__story-category {
-    color: var(--lfa-primary);
-    font-weight: 590;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .hero__story-title {
-    font-family: var(--font-heading);
-    font-size: 20px;
-    line-height: 1.15;
-    text-transform: uppercase;
-    color: var(--lfa-ink);
-  }
-  .hero__story:hover .hero__story-title {
-    color: var(--lfa-primary);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  @media (max-width: 1200px) {
-    .hero__rail {
-      width: 340px;
-    }
-    .hero__heading {
-      font-size: 48px;
-    }
-  }
-
-  /* Tablet & mobile: photo on top, solid panel below, stories as a plain list */
-  @media (max-width: 1024px) {
+  @media (max-width: 720px) {
     .hero {
-      height: auto;
-      max-height: none;
+      flex-direction: column;
+      align-items: stretch;
       min-height: 0;
-      overflow: visible;
-      background: var(--lfa-paper);
+      background: var(--color-cta);
     }
     .hero__media {
       position: relative;
-      height: clamp(280px, 50vw, 480px);
+      height: 300px;
+      opacity: 1;
     }
-    .hero__panel {
-      position: static;
+    .hero__inner.container {
+      padding: 0;
+    }
+    .hero__card {
       width: 100%;
-      padding: 28px var(--gutter) 32px;
       gap: 14px;
-    }
-    .hero__rail {
-      position: static;
-      width: 100%;
-      padding: 24px var(--gutter) 8px;
-    }
-  }
-  @media (max-width: 720px) {
-    .hero__heading {
-      font-size: 34px;
-    }
-    .hero__eyebrow {
-      font-size: 11px;
-    }
-    .hero__body {
-      font-size: 16px;
+      padding: 28px 24px;
     }
     .hero__actions {
-      flex-direction: column;
       align-self: stretch;
-      gap: 14px;
     }
     .hero__actions :global(.btn) {
       width: 100%;
     }
-    .hero__rail-heading {
-      font-size: 11px;
-    }
-    .hero__story-title {
-      font-size: 18px;
+    .hero__actions :global(.hero__secondary) {
+      display: none;
     }
   }
 </style>

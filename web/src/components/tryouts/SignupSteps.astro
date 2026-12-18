@@ -35,8 +35,8 @@ const { steps } = Astro.props;
 
 <style>
   .steps {
-    background: var(--lfa-navy);
-    color: var(--lfa-paper);
+    background: var(--color-band);
+    color: var(--color-on-band);
   }
   .steps__inner {
     display: flex;
@@ -75,7 +75,7 @@ const { steps } = Astro.props;
     color: var(--lfa-ink);
   }
   .step__body {
-    color: var(--lfa-sky);
+    color: var(--color-on-band-muted);
   }
   @media (max-width: 900px) {
     .steps__list {

@@ -74,8 +74,12 @@ async function run() {
   }
 
   console.log('Seeding programs, fixtures, sessions, products and FAQs…')
-  for (const p of seedPrograms) {
-    await createIfMissing('program', 'slug.current', p.slug, {...p, slug: {_type: 'slug', current: p.slug}})
+  for (const {image: photo, ...p} of seedPrograms) {
+    await createIfMissing('program', 'slug.current', p.slug, {
+      ...p,
+      slug: {_type: 'slug', current: p.slug},
+      ...(photo && {image: await image(photo.src, photo.alt)}),
+    })
   }
   for (const f of seedFixtures) {
     await createIfMissing('fixture', 'kickoff', f.kickoff, f)
@@ -118,15 +122,16 @@ async function run() {
       image: await image(hero.image.src, hero.image.alt),
       primaryCta: link(hero.primaryCta),
       secondaryCta: link(hero.secondaryCta),
-      moreStories: seedArticles.slice(1, 4).map((a) => ({_key: key(), _type: 'reference', _ref: articleIds[a.slug]})),
     },
+    pathwaySection: {heading: {...seedHome.programsSection, link: link(seedHome.programsSection.link)}},
+    datesSection: {...seedHome.datesSection, link: link(seedHome.datesSection.link)},
     newsSection: {...seedHome.newsSection, link: link(seedHome.newsSection.link)},
-    pathwaySection: {
-      heading: {...seedHome.pathwaySection.heading, link: link(seedHome.pathwaySection.heading.link)},
-      primaryCta: link(seedHome.pathwaySection.primaryCta),
-      secondaryCta: link(seedHome.pathwaySection.secondaryCta),
+    partnerSection: {
+      ...seedHome.partnerSection,
+      image: await image(seedHome.partnerSection.image.src, seedHome.partnerSection.image.alt),
+      cta: link(seedHome.partnerSection.cta),
     },
-    shopSection: {...seedHome.shopSection, link: link(seedHome.shopSection.link)},
+    supportSection: seedHome.supportSection,
   })
 
   const {faqs, steps, ...tryouts} = seedTryoutsPage

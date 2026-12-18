@@ -21,8 +21,8 @@ const { breadcrumb, heading, intro } = Astro.props;
 
 <style>
   .intro {
-    background: var(--lfa-navy);
-    color: var(--lfa-paper);
+    background: var(--color-band);
+    color: var(--color-on-band);
   }
   .intro__inner {
     display: flex;
@@ -46,8 +46,8 @@ const { breadcrumb, heading, intro } = Astro.props;
     text-underline-offset: 3px;
   }
   .intro__heading {
-    max-width: 900px;
-    font-size: 64px;
+    max-width: 1000px;
+    font-size: var(--size-display);
   }
   .intro__text {
     max-width: 640px;
@@ -56,9 +56,6 @@ const { breadcrumb, heading, intro } = Astro.props;
     .intro__inner {
       padding-top: 48px;
       padding-bottom: 48px;
-    }
-    .intro__heading {
-      font-size: 36px;
     }
   }
 </style>

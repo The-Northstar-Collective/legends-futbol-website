@@ -19,6 +19,7 @@ export interface Link {
 export interface SectionHeading {
   eyebrow?: string;
   heading: string;
+  body?: string;
   link?: Link;
 }
 
@@ -120,11 +121,12 @@ export interface HomePage {
     image: ImageRef;
     primaryCta?: Link;
     secondaryCta?: Link;
-    moreStories: ArticleSummary[];
   };
+  programsSection: SectionHeading;
+  datesSection: SectionHeading;
   newsSection: SectionHeading;
-  pathwaySection: { heading: SectionHeading; primaryCta?: Link; secondaryCta?: Link };
-  shopSection: SectionHeading;
+  partnerSection: { eyebrow?: string; heading: string; body?: string; image: ImageRef; cta?: Link };
+  supportSection: { heading: string; body?: string; buttonLabel: string };
   seo?: Seo;
 }
 

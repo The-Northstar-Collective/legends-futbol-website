@@ -10,7 +10,6 @@ import {
   seedFixtures,
   seedHome,
   seedPrograms,
-  seedProducts,
   seedSettings,
   seedTryoutSessions,
   seedTryoutsPage,
@@ -30,7 +29,6 @@ import type {
   ArticleSummary,
   Fixture,
   HomePage,
-  Product,
   Program,
   SiteSettings,
   TryoutSession,
@@ -86,41 +84,46 @@ export interface HomeContent {
   articles: ArticleSummary[];
   programs: Program[];
   fixtures: Fixture[];
-  products: Product[];
+  sessions: TryoutSession[];
+}
+
+/** Programs without their own photo in Sanity borrow the design's photo for that program. */
+function withSeedImage(program: Program): Program {
+  return program.image ? program : { ...program, image: seedPrograms.find((p) => p.slug === program.slug)?.image };
 }
 
 export async function getHome(): Promise<HomeContent> {
   if (!sanityClient) {
     return {
-      page: { ...seedHome, hero: { ...seedHome.hero, moreStories: seedArticles.slice(1, 4) } },
-      articles: seedArticles,
+      page: seedHome,
+      articles: seedArticles.slice(0, 3),
       programs: seedPrograms,
       fixtures: seedFixtures,
-      products: seedProducts,
+      sessions: seedTryoutSessions.slice(0, 3),
     };
   }
 
   const data = await sanityClient.fetch(HOME_QUERY);
   const page = (data?.page ?? {}) as any;
   const articles: ArticleSummary[] = (data?.articles ?? []).map(toArticle);
-  const hero = { ...seedHome.hero, ...clean(page.hero as Raw<HomePage['hero']>) };
-  const moreStories: ArticleSummary[] = page.hero?.moreStories?.length
-    ? page.hero.moreStories.filter(Boolean).map(toArticle)
-    : articles.slice(1, 4);
   const fixtures: Fixture[] = [data?.lastResult, ...(data?.nextFixtures ?? [])].filter(Boolean);
+  const programs: Program[] = (data?.programs ?? []).map((p: any) => withSeedImage(clean<Program>(p) as Program));
 
   return {
     page: {
-      hero: { ...hero, moreStories },
+      hero: { ...seedHome.hero, ...clean(page.hero as Raw<HomePage['hero']>) },
+      programsSection: { ...seedHome.programsSection, ...clean(page.programsSection) },
+      datesSection: { ...seedHome.datesSection, ...clean(page.datesSection) },
       newsSection: { ...seedHome.newsSection, ...clean(page.newsSection) },
-      pathwaySection: { ...seedHome.pathwaySection, ...clean(page.pathwaySection) },
-      shopSection: { ...seedHome.shopSection, ...clean(page.shopSection) },
+      partnerSection: { ...seedHome.partnerSection, ...clean(page.partnerSection) },
+      supportSection: { ...seedHome.supportSection, ...clean(page.supportSection) },
       seo: page.seo ?? undefined,
     },
-    articles: articles.length ? articles : seedArticles,
-    programs: data?.programs?.length ? data.programs : seedPrograms,
+    articles: articles.length ? articles : seedArticles.slice(0, 3),
+    programs: programs.length ? programs : seedPrograms,
     fixtures,
-    products: data?.products?.length ? data.products : seedProducts,
+    // An empty list is real: no sessions are scheduled, and the dates band is left out.
+    sessions: (data?.sessions ?? []) as TryoutSession[],
   };
 }
 

@@ -1,7 +1,7 @@
 /*
  * Legends Futbol Academy — design tokens.
- * Source: Contextian "Legends Futbol Academy design tokens" + Figma "Club Elite" variables.
- * Yellow (--color-cta) is kept for actions only.
+ * Source: Contextian "Legends Futbol Academy design tokens" + Figma "Option 1 — Matchday Poster" variables.
+ * Matchday Poster: sharp corners, 1px near-black outlines, royal-blue bands, yellow for actions and chips.
  */
 :root {
   /* Brand palette */
@@ -16,17 +16,21 @@
   --color-page: var(--lfa-paper);
   --color-surface: var(--lfa-paper);
   --color-text: var(--lfa-ink);
-  --color-text-muted: var(--lfa-primary);
+  --color-text-muted: var(--lfa-ink);
   --color-accent: var(--lfa-primary);
-  --color-border: var(--lfa-sky);
-  --color-band: var(--lfa-navy);
+  --color-border: var(--lfa-ink);
+  --color-band: var(--lfa-primary);
   --color-on-band: var(--lfa-paper);
   --color-on-band-muted: var(--lfa-sky);
   --color-accent-on-band: var(--lfa-accent);
+  --color-deep: var(--lfa-navy);
+  --color-on-deep: var(--lfa-paper);
+  --color-on-deep-muted: var(--lfa-sky);
   --color-cta: var(--lfa-accent);
   --color-on-cta: var(--lfa-ink);
-  --color-chip: var(--lfa-primary);
-  --color-on-chip: var(--lfa-paper);
+  --color-chip: var(--lfa-accent);
+  --color-on-chip: var(--lfa-ink);
+  --color-photo: var(--lfa-primary);
 
   /* Type */
   --font-display: 'Boldonse', 'Anton SC', Impact, sans-serif;
@@ -35,13 +39,14 @@
     'Segoe UI', Roboto, sans-serif;
   --tracking-display: -0.04em;
 
+  --size-display: 52px;
   --size-h2: 44px;
   --size-h3: 24px;
   --size-body: 18px;
 
   /* Layout: side padding scales with the window (20px on phones, 72px at most) */
   --gutter: clamp(20px, 5vw, 72px);
-  --space-section: 104px;
+  --space-section: 96px;
   --max-width: 1920px;
 }
 
@@ -54,6 +59,7 @@
 @media (max-width: 720px) {
   :root {
     --space-section: 56px;
+    --size-display: 34px;
     --size-h2: 32px;
     --size-h3: 20px;
     --size-body: 16px;
@@ -179,6 +185,31 @@ input {
 .t-small {
   font-size: 14px;
   line-height: 1.45;
+}
+
+.chip {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 2px;
+  background: var(--color-chip);
+  color: var(--color-on-chip);
+  font-weight: 590;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Photo slot: brand blue shows while an image loads or when there is none */
+.photo {
+  overflow: hidden;
+  background: var(--color-photo);
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .link-arrow {

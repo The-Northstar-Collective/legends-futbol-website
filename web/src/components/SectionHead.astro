@@ -1,21 +1,34 @@
 ---
+/**
+ * Section heading from the Figma library: eyebrow, H2, optional intro line, and an
+ * outlined "see all" button on the right. On phones the button is hidden here; sections
+ * that keep it on phones render <SectionCta> full-width after their content instead.
+ */
+import { buttonLabel } from '../lib/format';
 import type { SectionHeading } from '../lib/types';
-import SmartLink from './SmartLink.astro';
+import Button from './Button.astro';
 
 interface Props extends SectionHeading {
   tone?: 'light' | 'dark';
   id?: string;
 }
 
-const { eyebrow, heading, link, tone = 'light', id } = Astro.props;
+const { eyebrow, heading, body, link, tone = 'light', id } = Astro.props;
 ---
 
 <div class:list={['section-head', `section-head--${tone}`]}>
   <div class="section-head__text">
     {eyebrow && <p class="t-eyebrow section-head__eyebrow">{eyebrow}</p>}
-    <h2 class="section-head__heading" id={id}>{heading}</h2>
+    <h2 class="t-h2 section-head__heading" id={id}>{heading}</h2>
+    {body && <p class="t-body section-head__body">{body}</p>}
   </div>
-  {link && <SmartLink href={link.href} class="link-arrow section-head__link">{link.label}</SmartLink>}
+  {
+    link && (
+      <Button href={link.href} variant={tone === 'dark' ? 'on-dark' : 'secondary'} class="section-head__cta">
+        {buttonLabel(link.label)}
+      </Button>
+    )
+  }
 </div>
 
 <style>
@@ -23,48 +36,44 @@ const { eyebrow, heading, link, tone = 'light', id } = Astro.props;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 24px;
+    gap: 24px 40px;
   }
   .section-head__text {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    max-width: 760px;
   }
-  .section-head__eyebrow,
-  .section-head__link {
+  .section-head__eyebrow {
     color: var(--color-accent);
+    margin-bottom: 12px;
   }
   .section-head__heading {
-    font-family: var(--font-heading);
-    font-weight: 400;
-    font-size: 44px;
-    line-height: 1.5;
-    text-transform: uppercase;
     color: var(--color-text);
   }
-  .section-head--dark .section-head__eyebrow,
-  .section-head--dark .section-head__link {
+  .section-head__body {
+    max-width: 640px;
+    margin-top: 12px;
+    color: var(--color-text-muted);
+  }
+  .section-head :global(.section-head__cta) {
+    flex-shrink: 0;
+  }
+  .section-head--dark .section-head__eyebrow {
     color: var(--color-accent-on-band);
   }
   .section-head--dark .section-head__heading {
     color: var(--color-on-band);
   }
+  .section-head--dark .section-head__body {
+    color: var(--color-on-band-muted);
+  }
 
   @media (max-width: 720px) {
-    .section-head {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-    }
-    .section-head__heading {
-      font-size: 28px;
-      line-height: 1.15;
-    }
     .section-head__eyebrow {
-      font-size: 11px;
+      margin-bottom: 8px;
     }
-    .section-head__link {
-      font-size: 14px;
+    .section-head :global(.section-head__cta) {
+      display: none;
     }
   }
 </style>

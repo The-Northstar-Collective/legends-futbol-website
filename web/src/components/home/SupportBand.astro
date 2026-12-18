@@ -1,0 +1,56 @@
+---
+/** "Support / Donate": yellow band with the donation ask. Left out until a donation link is set. */
+import type { HomePage } from '../../lib/types';
+import Button from '../Button.astro';
+
+interface Props {
+  support: HomePage['supportSection'];
+  donateUrl?: string;
+}
+const { support, donateUrl } = Astro.props;
+---
+
+{
+  donateUrl && (
+    <section class="support" aria-labelledby="support-heading">
+      <div class="support__inner container">
+        <div class="support__text">
+          <h2 class="t-h2" id="support-heading">
+            {support.heading}
+          </h2>
+          {support.body && <p class="t-body">{support.body}</p>}
+        </div>
+        <Button href={donateUrl} variant="secondary" class="support__cta">
+          {support.buttonLabel}
+        </Button>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .support {
+    background: var(--color-cta);
+    color: var(--color-on-cta);
+  }
+  .support__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 40px;
+    padding-block: 72px;
+  }
+  .support__text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 760px;
+  }
+  @media (max-width: 720px) {
+    .support__inner {
+      flex-direction: column;
+      align-items: stretch;
+      padding-block: 44px;
+    }
+  }
+</style>

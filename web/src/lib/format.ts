@@ -51,3 +51,6 @@ export function calendarDay(date: string): { day: string; month: string } {
 }
 
 export const isExternal = (href: string) => /^https?:\/\//.test(href);
+
+/** "All news →" as a button label: buttons carry no arrow in the design, links do. */
+export const buttonLabel = (label: string) => label.replace(/\s*[→›»]\s*$/, '');

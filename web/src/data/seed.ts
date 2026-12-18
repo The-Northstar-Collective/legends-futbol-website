@@ -120,11 +120,11 @@ export const seedArticles: ArticleSummary[] = [
 ];
 
 export const seedPrograms: Program[] = [
-  { name: 'Little Legends', slug: 'little-legends', order: 1, ageRange: 'U5–U8', summary: 'Fun first touches and fundamentals.' },
-  { name: 'Development', slug: 'development', order: 2, ageRange: 'U9–U12', summary: 'Skills, small-sided games, real teams.' },
-  { name: 'DPL', slug: 'dpl', order: 3, ageRange: 'U13–U19', summary: 'Development Player League pathway.' },
-  { name: 'Elite Academy', slug: 'elite-academy', order: 4, ageRange: 'U13–U19', summary: 'Competitive Elite Academy teams.' },
-  { name: 'MLS NEXT', slug: 'mls-next', order: 5, ageRange: 'U13–U19', summary: 'Top tier, college-focused pathway.' },
+  { name: 'Little Legends', slug: 'little-legends', order: 1, ageRange: 'U5–U8', summary: 'Fun first touches and fundamentals.', image: img('/images/programs/little-legends.jpg', 'A young Legends player pointing during a match') },
+  { name: 'Development', slug: 'development', order: 2, ageRange: 'U9–U12', summary: 'Skills, small-sided games, real teams.', image: img('/images/programs/development.jpg', 'A Legends player in white dribbling the ball') },
+  { name: 'DPL', slug: 'dpl', order: 3, ageRange: 'U13–U19', summary: 'Development Player League pathway.', image: img('/images/programs/dpl.jpg', 'Legends players competing in a DPL match') },
+  { name: 'Elite Academy', slug: 'elite-academy', order: 4, ageRange: 'U13–U19', summary: 'Competitive Elite Academy teams.', image: img('/images/programs/elite-academy.jpg', 'Legends girls chasing the ball in a match') },
+  { name: 'MLS NEXT', slug: 'mls-next', order: 5, ageRange: 'U13–U19', summary: 'Top tier, college-focused pathway.', image: img('/images/programs/mls-next.jpg', 'Legends players in yellow bibs at training') },
 ];
 
 // TODO: placeholder fixtures from the design; real results come from Sanity.
@@ -143,21 +143,34 @@ export const seedProducts: Product[] = [
 
 export const seedHome: HomePage = {
   hero: {
-    eyebrow: 'Tryouts 2027 · Registration open',
+    eyebrow: 'Santa Barbara · Puma Premier Club',
     heading: 'Play like a legend',
-    body: 'Year-round youth soccer in Santa Barbara, from first touches to the college pathway. Find your child’s team and book a tryout.',
+    body: 'Year-round youth soccer, from first touches to the college pathway. Find your child’s team and book a tryout.',
     image: img('/images/hero.png', 'A Legends girls team celebrating with medals and the state cup trophy'),
-    primaryCta: { label: 'Book a tryout', href: '/tryouts' },
+    primaryCta: { label: 'Register for tryouts', href: '/tryouts' },
     secondaryCta: { label: 'Explore programs', href: '/#programs' },
-    moreStories: [],
   },
-  newsSection: { eyebrow: 'News', heading: 'Latest from the club', link: { label: 'All news →', href: '/news' } },
-  pathwaySection: {
-    heading: { eyebrow: 'Programs', heading: 'The Legends pathway', link: { label: 'All programs →', href: '/programs' } },
-    primaryCta: { label: 'Book a tryout', href: '/tryouts' },
-    secondaryCta: { label: 'Not sure? Take the program finder', href: '/programs' },
+  programsSection: {
+    eyebrow: 'Programs',
+    heading: 'Find the right program',
+    body: 'Every program, by age and level. Not sure where your child fits? Start with tryouts.',
+    link: { label: 'See all programs', href: '/programs' },
   },
-  shopSection: { eyebrow: 'Official kit partner · Puma', heading: 'Shop the 2026 kit', link: { label: 'Visit the shop →', href: seedSettings.shopUrl! } },
+  datesSection: { eyebrow: 'Calendar', heading: 'Upcoming dates', link: { label: 'Full calendar', href: '/calendar' } },
+  newsSection: { eyebrow: 'News', heading: 'Latest from the club', link: { label: 'All news', href: '/news' } },
+  partnerSection: {
+    eyebrow: 'Official kit partner',
+    heading: 'A Puma Premier Club',
+    body: 'Every Legends player trains and plays in Puma. See the 2026 kit, order gear and find sizing help.',
+    // The original Puma × Legends artwork: never recolour it.
+    image: img('/images/puma-legends.jpg', 'Puma and Legends Futbol Academy logos side by side'),
+    cta: { label: 'Shop the kit', href: seedSettings.shopUrl! },
+  },
+  supportSection: {
+    heading: 'Keep the game open to every player',
+    body: 'Your gift funds scholarships, equipment and field time.',
+    buttonLabel: 'Donate',
+  },
 };
 
 // TODO: placeholder sessions from the design, moved to spring 2027 so they are upcoming.

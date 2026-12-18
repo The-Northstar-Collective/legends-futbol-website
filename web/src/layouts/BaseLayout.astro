@@ -14,10 +14,12 @@ interface Props {
   description?: string;
   /** The notice bar points to tryout dates, so the tryouts page hides it. */
   showNotice?: boolean;
+  /** The sponsor strip sits above the footer; the tryouts design leaves it out. */
+  showSponsors?: boolean;
 }
 
 const settings = await getSettings();
-const { title, description = settings.description, showNotice = true } = Astro.props;
+const { title, description = settings.description, showNotice = true, showSponsors = true } = Astro.props;
 const fullTitle = title ? `${title} | ${settings.siteName}` : settings.siteName;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
@@ -33,7 +35,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#062b83" />
+    <meta name="theme-color" content="#24429c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
@@ -43,7 +45,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <main id="main">
       <slot />
     </main>
-    {settings.sponsors.length > 0 && <Sponsors sponsors={settings.sponsors} />}
+    {showSponsors && settings.sponsors.length > 0 && <Sponsors sponsors={settings.sponsors} />}
     <SiteFooter settings={settings} />
   </body>
 </html>

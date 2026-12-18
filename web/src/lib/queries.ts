@@ -36,27 +36,33 @@ export const SETTINGS_QUERY = defineQuery(`{
   "leagues": *[_type == "partner" && kind == "league" && defined(logo.asset)] | order(order asc) ${partner}
 }`);
 
+const sectionHeading = `{ eyebrow, heading, body, link ${link} }`;
+
+const session = `{
+  title, date, time, location, birthYears, "filterGroups": coalesce(filterGroups, []), registerUrl
+}`;
+
+/** Tryout sessions from today on (dates are stored as plain calendar dates). */
+const upcomingSessions = `*[_type == "tryoutSession" && date >= string::split(string(now()), "T")[0]] | order(date asc, _createdAt asc)`;
+
 export const HOME_QUERY = defineQuery(`{
   "page": *[_type == "homePage"][0]{
     hero {
       eyebrow, heading, body,
       ${image('image')},
       primaryCta ${link},
-      secondaryCta ${link},
-      "moreStories": moreStories[]-> ${articleSummary}
-    },
-    newsSection { eyebrow, heading, link ${link} },
-    pathwaySection {
-      heading { eyebrow, heading, link ${link} },
-      primaryCta ${link},
       secondaryCta ${link}
     },
-    shopSection { eyebrow, heading, link ${link} },
+    "programsSection": pathwaySection.heading ${sectionHeading},
+    datesSection ${sectionHeading},
+    newsSection ${sectionHeading},
+    partnerSection { eyebrow, heading, body, ${image('image')}, cta ${link} },
+    supportSection { heading, body, buttonLabel },
     seo { title, description }
   },
-  "articles": *[_type == "article" && defined(slug.current) && publishedAt <= now()] | order(publishedAt desc)[0...8] ${articleSummary},
+  "articles": *[_type == "article" && defined(slug.current) && publishedAt <= now()] | order(publishedAt desc)[0...3] ${articleSummary},
   "programs": *[_type == "program" && defined(slug.current)] | order(order asc) {
-    name, "slug": slug.current, order, ageRange, summary
+    name, "slug": slug.current, order, ageRange, summary, ${image('image')}
   },
   "lastResult": *[_type == "fixture" && status == "final"] | order(kickoff desc)[0] {
     team, opponent, competition, kickoff, status, teamScore, opponentScore, ${image('opponentBadge')}
@@ -64,9 +70,7 @@ export const HOME_QUERY = defineQuery(`{
   "nextFixtures": *[_type == "fixture" && status == "upcoming" && kickoff >= now()] | order(kickoff asc)[0...2] {
     team, opponent, competition, kickoff, status, ${image('opponentBadge')}
   },
-  "products": *[_type == "product" && defined(image.asset)] | order(order asc)[0...4] {
-    name, note, url, ${image('image')}
-  }
+  "sessions": ${upcomingSessions}[0...3] ${session}
 }`);
 
 export const TRYOUTS_QUERY = defineQuery(`{
@@ -79,9 +83,7 @@ export const TRYOUTS_QUERY = defineQuery(`{
     "faqs": faqs[]->{ question, answer },
     seo { title, description }
   },
-  "sessions": *[_type == "tryoutSession" && date >= string::split(string(now()), "T")[0]] | order(date asc, _createdAt asc) {
-    title, date, time, location, birthYears, "filterGroups": coalesce(filterGroups, []), registerUrl
-  }
+  "sessions": ${upcomingSessions} ${session}
 }`);
 
 export const ARTICLE_SLUGS_QUERY = defineQuery(

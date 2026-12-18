@@ -1,0 +1,138 @@
+---
+/** "Latest news": three outlined news cards; a compact list with thumbnails on phones. */
+import { CATEGORY_LABELS, shortDate } from '../../lib/format';
+import type { ArticleSummary, SectionHeading } from '../../lib/types';
+import Img from '../Img.astro';
+import SectionCta from '../SectionCta.astro';
+import SectionHead from '../SectionHead.astro';
+
+interface Props {
+  heading: SectionHeading;
+  articles: ArticleSummary[];
+}
+const { heading, articles } = Astro.props;
+const stories = articles.slice(0, 3);
+---
+
+{
+  stories.length > 0 && (
+    <section class="news container" aria-labelledby="news-heading">
+      <SectionHead {...heading} id="news-heading" />
+      <ul class="news__cards">
+        {stories.map((a) => (
+          <li>
+            <a href={`/news/${a.slug}`} class="story">
+              <div class="story__photo photo">
+                <Img image={a.mainImage} width={400} height={240} sizes="(max-width: 720px) 96px, 33vw" />
+              </div>
+              <div class="story__body">
+                <p class="t-label story__category">{CATEGORY_LABELS[a.category]}</p>
+                <h3 class="t-h3 story__title">{a.title}</h3>
+                <p class="t-small story__meta">
+                  {shortDate(a.publishedAt)} · {a.readMinutes} min read
+                </p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <SectionCta link={heading.link} />
+    </section>
+  )
+}
+
+<style>
+  .news {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-block: var(--space-section);
+  }
+  .news__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .story {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  .story__photo {
+    height: 240px;
+  }
+  .story__photo :global(img) {
+    transition: transform 0.4s ease;
+  }
+  .story:hover .story__photo :global(img) {
+    transform: scale(1.03);
+  }
+  .story__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 24px 24px;
+  }
+  .story__category {
+    color: var(--color-accent);
+  }
+  .story:hover .story__title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .story__meta {
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 1024px) {
+    .news__cards {
+      gap: 20px;
+    }
+    .story__photo {
+      height: 180px;
+    }
+  }
+
+  /* Phones: compact rows with a square thumbnail */
+  @media (max-width: 720px) {
+    .news {
+      gap: 24px;
+    }
+    .news__cards {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .story {
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      padding-block: 8px 16px;
+      border: 0;
+      border-bottom: 1px solid var(--color-border);
+      background: none;
+    }
+    .story__photo {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+    }
+    .story__body {
+      gap: 6px;
+      padding: 0;
+    }
+    .story__category {
+      font-size: 11px;
+    }
+    .story__title {
+      font-size: 17px;
+    }
+    .story__meta {
+      display: none;
+    }
+  }
+</style>

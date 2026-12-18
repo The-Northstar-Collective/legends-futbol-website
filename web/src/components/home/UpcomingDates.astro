@@ -1,0 +1,55 @@
+---
+/** "Upcoming dates": the next tryout sessions on a blue band. Left out when none are scheduled. */
+import type { SectionHeading, TryoutSession } from '../../lib/types';
+import DateRow from '../DateRow.astro';
+import SectionCta from '../SectionCta.astro';
+import SectionHead from '../SectionHead.astro';
+
+interface Props {
+  heading: SectionHeading;
+  sessions: TryoutSession[];
+}
+const { heading, sessions } = Astro.props;
+---
+
+{
+  sessions.length > 0 && (
+    <section class="upcoming" aria-labelledby="upcoming-heading">
+      <div class="upcoming__inner container">
+        <SectionHead {...heading} tone="dark" id="upcoming-heading" />
+        <ul class="upcoming__list">
+          {sessions.map((s) => (
+            <DateRow session={s} action={{ label: 'Details', href: '/tryouts#dates' }} compactOnPhones />
+          ))}
+        </ul>
+        <SectionCta link={heading.link} tone="dark" />
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .upcoming {
+    background: var(--color-band);
+    color: var(--color-on-band);
+  }
+  .upcoming__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-block: var(--space-section);
+  }
+  .upcoming__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (max-width: 720px) {
+    .upcoming__list {
+      gap: 16px;
+    }
+  }
+</style>
